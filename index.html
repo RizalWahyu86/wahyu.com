@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> WAHYU RESTORAN • Restoran Wahyu </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0f0f0f;
+            color: white;
+        }
+        
+        .logo-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .menu-card {
+            transition: all 0.3s ease;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.4);
+        }
+        
+        .food-img {
+            transition: transform 0.4s ease;
+            object-fit: cover;
+        }
+        
+        .menu-card:hover .food-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-zinc-900 to-black">
+        <div class="w-full max-w-md px-6">
+            <div class="text-center mb-10">
+                <h1 class="logo-font text-6xl font-bold"> WAHYU RESTORAN </h1>
+                <p class="text-emerald-400 mt-2">Kuliner Kabupaten Modern • Nganjuk </p>
+            </div>
+            
+            <div class="bg-zinc-800/80 backdrop-blur-md border border-zinc-700 rounded-3xl p-10">
+                <h2 class="text-2xl font-semibold text-center mb-8">Masuk untuk Lihat Menu</h2>
+                
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <input type="email" id="email" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-5 py-4 placeholder-zinc-500 focus:outline-none focus:border-emerald-500" placeholder="Email" value="wahyu@gmail.com" required>
+                    </div>
+                    <div>
+                        <input type="password" id="password" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-5 py-4 placeholder-zinc-500 focus:outline-none focus:border-emerald-500" placeholder="Password" value="123456" required>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 py-4 rounded-xl font-semibold transition">Masuk</button>
+                </form>
+                <p class="text-center mt-6 text-sm text-zinc-500">Login: wahyu@gmail.com / 123456</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PAGE -->
+    <div id="main-page" class="hidden">
+        <nav class="bg-zinc-900/90 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-800">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <h1 class="logo-font text-4xl font-bold"> WAHYU RESTORAN </h1>
+                <div class="flex items-center gap-6">
+                    <div onclick="showCart()" class="relative cursor-pointer">
+                        <i class="fas fa-shopping-bag text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </div>
+                    <button onclick="logout()" class="text-sm text-zinc-400 hover:text-white">Keluar</button>
+                </div>
+            </div>
+        </nav>
+
+        <section class="py-16 max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 logo-font">Menu Spesial Kami</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- 1. Lumpia Ayam Sayur -->
+                <div class="menu-card bg-zinc-900 rounded-2xl overflow-hidden">
+                    <img src="https://awsimages.detik.net.id/community/media/visual/2024/03/17/resep-lumpia-ayam-pedas_43.jpeg?w=1200" 
+                         class="food-img w-full h-56" alt="Lumpia Ayam Sayur">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Lumpia Ayam Sayur</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Lumpia renyah isi ayam cincang & sayuran segar</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-400">Rp 38.000</span>
+                            <button onclick="addToCart('Lumpia Ayam Sayur', 38000)" class="bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-xl text-sm">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Gado-Gado Istimewa -->
+                <div class="menu-card bg-zinc-900 rounded-2xl overflow-hidden">
+                    <img src="https://www.carolinescooking.com/wp-content/uploads/2024/08/gado-gado-Indonesian-salad-photo-1.jpg" 
+                         class="food-img w-full h-56" alt="Gado-Gado Istimewa">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Gado-Gado Istimewa</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Sayur segar, tahu, telur & saus kacang kental</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-400">Rp 42.000</span>
+                            <button onclick="addToCart('Gado-Gado Istimewa', 42000)" class="bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-xl text-sm">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Nasi Goreng Spesial -->
+                <div class="menu-card bg-zinc-900 rounded-2xl overflow-hidden">
+                    <img src="https://kwokspots.com/wp-content/uploads/2023/04/nasi-goreng.png" 
+                         class="food-img w-full h-56" alt="Nasi Goreng Spesial">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Nasi Goreng Spesial</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Nasi goreng dengan telur mata sapi & topping ayam/udang</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-400">Rp 58.000</span>
+                            <button onclick="addToCart('Nasi Goreng Spesial', 58000)" class="bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-xl text-sm">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Rendang Daging -->
+                <div class="menu-card bg-zinc-900 rounded-2xl overflow-hidden">
+                    <img src="https://c8.alamy.com/comp/2BWDH6J/rendang-daging-sapi-or-beef-stew-traditional-food-from-padang-indonesia-the-dish-is-arranged-among-the-spices-and-herbs-used-in-the-original-recipe-2BWDH6J.jpg" 
+                         class="food-img w-full h-56" alt="Rendang Daging">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Rendang Daging</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Rendang sapi empuk khas Padang, rempah kaya</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-400">Rp 82.000</span>
+                            <button onclick="addToCart('Rendang Daging', 82000)" class="bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-xl text-sm">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Sate Ayam Madura -->
+                <div class="menu-card bg-zinc-900 rounded-2xl overflow-hidden">
+                    <img src="https://images.food52.com/OGYNup_L-B-ohbIQkbfC2bH8Xg8=/162cb20f-771f-43d2-9e0d-25b3aae583ae--114_chicken_satay.jpg" 
+                         class="food-img w-full h-56" alt="Sate Ayam Madura">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Sate Ayam Madura</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Sate ayam dengan saus kacang & bawang goreng</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-400">Rp 65.000</span>
+                            <button onclick="addToCart('Sate Ayam Madura', 65000)" class="bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-xl text-sm">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center">
+            <div class="bg-zinc-900 w-full max-w-md mx-4 rounded-2xl overflow-hidden">
+                <div class="p-6 border-b border-zinc-800 flex justify-between items-center">
+                    <h3 class="text-xl font-semibold">Keranjang</h3>
+                    <button onclick="hideCart()" class="text-3xl">&times;</button>
+                </div>
+                <div id="cart-items" class="p-6 max-h-96 overflow-auto"></div>
+                <div class="p-6 border-t border-zinc-800">
+                    <div class="flex justify-between text-lg mb-4">
+                        <span>Total</span>
+                        <span id="cart-total" class="text-emerald-400">Rp 0</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-emerald-600 py-3 rounded-xl">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            let item = cart.find(i => i.name === name);
+            if (item) item.qty++;
+            else cart.push({name, price, qty: 1});
+            updateCart();
+            showToast(`${name} ditambahkan ke keranjang`);
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+            
+            let html = '';
+            let total = 0;
+            cart.forEach((item, idx) => {
+                let subt = item.price * item.qty;
+                total += subt;
+                html += `
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <p class="font-medium">${item.name} × ${item.qty}</p>
+                        <p class="text-sm text-zinc-400">Rp ${subt.toLocaleString('id-ID')}</p>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" class="text-red-400 hover:text-red-300">Hapus</button>
+                </div>`;
+            });
+            if (cart.length === 0) html = '<p class="text-center text-zinc-500 py-8">Keranjang masih kosong</p>';
+            
+            document.getElementById('cart-items').innerHTML = html;
+            document.getElementById('cart-total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateCart();
+        }
+
+        function showCart() {
+            updateCart();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function hideCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert('Keranjang kosong!');
+            alert(`Terima kasih atas pesanannya!\nTotal: ${document.getElementById('cart-total').textContent}`);
+            cart = [];
+            updateCart();
+            hideCart();
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 bg-emerald-600 text-white px-6 py-3 rounded-full shadow-2xl z-50';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2200);
+        }
+
+        function logout() {
+            if (confirm('Yakin ingin keluar?')) {
+                document.getElementById('main-page').classList.add('hidden');
+                document.getElementById('login-page').classList.remove('hidden');
+                cart = [];
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('main-page').classList.remove('hidden');
+            showToast('Selamat datang di WAHYU RESTORAN !');
+        });
+    </script>
+</body>
+</html>
